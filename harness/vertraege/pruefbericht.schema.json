@@ -1,0 +1,38 @@
+{
+  "type": "object",
+  "required": ["bestanden", "kriterien", "ausgefuehrte_pruefungen", "befund"],
+  "additionalProperties": false,
+  "properties": {
+    "bestanden": {"type": "boolean"},
+    "kriterien": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["kriterium", "erfuellt", "beleg"],
+        "additionalProperties": false,
+        "properties": {
+          "kriterium": {"type": "string"},
+          "erfuellt": {"type": "boolean"},
+          "beleg": {"type": "string"},
+          "punkte": {"type": "number", "minimum": 0, "maximum": 1}
+        }
+      }
+    },
+    "ausgefuehrte_pruefungen": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kommando", "soll", "ist"],
+        "additionalProperties": false,
+        "properties": {
+          "kommando": {"type": "string"},
+          "soll": {"type": "string"},
+          "ist": {"type": "string"}
+        }
+      }
+    },
+    "mast_kategorie": {"type": ["string", "null"], "enum": ["spezifikation", "abstimmung", "pruefung", null]},
+    "befund": {"type": "string", "maxLength": 3000}
+  }
+}

@@ -24,7 +24,16 @@ Laufendes Protokoll: was wann warum passiert ist. Neueste Einträge unten. Entsc
 - Entschieden, echte Arbeit statt Demo zu dokumentieren → [ADR-0005](entscheidungen/0005-dieses-repo.md).
 - Material bereinigt (Pfade, Namen, Domains), Kennzahlen nachgemessen: 6,5- bis 7,9-mal weniger Kontext statt der zuvor geschätzten 10x.
 
+## 2026-12-16: Orchestrierung mit Rollen entworfen
+- Quellen verglichen: Anthropic (Agenten-Muster, Research-System, Kontext, Evals), OpenAI (Agenten-Leitfaden), Cognition, LangChain-Benchmark, MAST, Magentic-One, CrewAI, OWASP Agentic Top 10, Prompt-Injection-Muster, LLM-as-a-Judge.
+- Orchestrator mit Arbeitern in festem Gerüst gewählt, Schwarm und Frameworks verworfen → [ADR-0006](entscheidungen/0006-orchestrator-worker-mit-geruest.md).
+- 7 Rollen mit Vertrag, Web und Repo getrennt → [ADR-0007](entscheidungen/0007-rollen-mit-vertrag-und-trifecta-trennung.md). Modelle pro Rolle → [ADR-0008](entscheidungen/0008-modelle-pro-rolle.md). Prüfung → [ADR-0009](entscheidungen/0009-pruefung-code-zuerst-dann-richter.md). Grenzen im Code → [ADR-0010](entscheidungen/0010-grenzen-im-code-nicht-im-prompt.md).
+- Harness gebaut (Wächter-Hook, Router mit Ollama und Rückfall, Verträge, Eval-Auswertung), 30 Tests grün. Karten o01-o05 ergänzt.
+- Noch nicht gemessen, ob der Harness besser ist. Siehe Offen.
+
 ## Offen
 - [ ] Tokens pro Sekunde des 9B-Modells auf dem Laptop messen und in ADR-0004 eintragen.
 - [ ] Trefferquote des Karten-Routings stichprobenartig prüfen (bekommt der Agent alle nötigen Regeln?).
 - [ ] Abschluss des Downloads: alle Prüfsummen OK? Ergebnis hier eintragen.
+- [ ] Eval-Set (20 Aufgaben) anlegen, Harness gegen "nur Karten" messen, als Fallstudie 03 festhalten.
+- [ ] Router mit lokalem Modell gegen Handauswahl der Karten messen.

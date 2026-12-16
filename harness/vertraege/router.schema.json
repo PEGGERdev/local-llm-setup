@@ -1,0 +1,17 @@
+{
+  "type": "object",
+  "required": ["karten", "aufwand", "risiko", "aenderung", "rollen", "begruendung"],
+  "additionalProperties": false,
+  "properties": {
+    "karten": {"type": "array", "items": {"type": "string"}, "maxItems": 8},
+    "aufwand": {"type": "string", "enum": ["S", "M", "L"]},
+    "risiko": {"type": "string", "enum": ["niedrig", "mittel", "hoch"]},
+    "aenderung": {"type": "boolean"},
+    "rollen": {
+      "type": "array",
+      "items": {"type": "string", "enum": ["orchestrator", "erkunder", "rechercheur", "umsetzer", "pruefer", "chronist"]}
+    },
+    "begruendung": {"type": "string", "maxLength": 400},
+    "quelle": {"type": "string", "enum": ["modell", "schluesselwort"]}
+  }
+}

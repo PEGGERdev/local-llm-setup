@@ -14,6 +14,9 @@ Immer: a01-start, a03-fertig-und-uebergabe.
 | Mehrere Agenten parallel, Prüfer | a05-agenten-parallel |
 | Idee bewerten | a06-ideen-bewerten |
 | Prompts schreiben, Ausgabeform | a07-prompting |
+| Orchestrierung, Rollen, Harness | o01-rollen, o02-auftrag-und-bericht, o03-ablauf-und-abbruch |
+| Agenten-Rechte, Prompt Injection | o04-rechte-und-trifecta, s04-supply-chain-agenten |
+| Prüfer, Bewertung, Eval | o05-pruefung-und-eval, a05-agenten-parallel |
 
 `[ungeprüft]` = Kandidat aus Kurzvideo, kein Fakt.
 Pflege: neue Regel → passende Karte (Imperativ, ≤2 Zeilen) oder neue Karte ≤1 KB + Zeile hier.
