@@ -3,6 +3,8 @@ __pycache__/
 
 # Lokales Setup (docs/01 bis 07): nie committen
 .env
+.env.*
+!/vorlagen/.env.example
 /engine/
 /modelle/
 /runtime/
