@@ -1,0 +1,5 @@
+# Nur fuer Ollama als Alternative zu llama.cpp (gemessen deutlich langsamer, siehe docs/06-messen.md).
+# Im Repo-Ordner ausfuehren: ollama create local-agent -f vorlagen/Modelfile
+# Dieser Weg ist mit dieser Datei nicht getestet.
+FROM ../modelle/Huihui-Qwen3.6-35B-A3B-abliterated-ggml-model-Q4_K.gguf
+PARAMETER num_ctx 32768
