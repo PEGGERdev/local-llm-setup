@@ -41,7 +41,7 @@ powershell -ExecutionPolicy Bypass -File .\skripte\messen.ps1
 ## Was man bei anderer Hardware zuerst ändert
 | Lage | Änderung |
 |---|---|
-| Start bricht mit `out of memory` ab | `LLAMA_CTX=16384` (dann auch `limit.context` bei beiden Modellen in [`vorlagen/opencode.json`](../vorlagen/opencode.json)), oder `LLAMA_N_CPU_MOE` auf eine Zahl setzen und in 2er-Schritten erhöhen (Start: 26) |
+| Start bricht mit `out of memory` ab | `LLAMA_CTX=16384` (dann auch `limit.context` bei beiden Modellen in [`vorlagen/opencode.json`](../vorlagen/opencode.json)). Reicht das nicht: bei `qwen36` `LLAMA_N_CPU_MOE=26` und in 2er-Schritten erhöhen; bei `qwen35-9b` auf `auto` lassen und `LLAMA_CTX=8192` |
 | Modell ist grösser als freier VRAM + freier RAM | `LLAMA_LOAD_MODE=mmap`, besser ein kleineres Modell |
 | Modell ohne MTP-Köpfe | `LLAMA_MTP=0` |
 | Modell passt ganz in den VRAM | `auto` lassen, es gibt nichts zu verteilen |

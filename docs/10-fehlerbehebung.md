@@ -25,12 +25,13 @@ Sie zeigen: Läuft der Server? Wer belegt den VRAM? Ist noch RAM frei?
 | Symptom | Ursache | Lösung | Herkunft |
 |---|---|---|---|
 | `Keine .env gefunden` | Schritt übersprungen | `skripte\neue-env.ps1` | beobachtet |
-| `Port 8080 ist belegt` | Server läuft schon, oder anderes Programm | Altes Fenster schliessen, oder `LLAMA_PORT` in `.env` und `baseURL` in `vorlagen/opencode.json` ändern | beobachtet |
+| `Port 8080 ist belegt` | Server läuft schon, oder anderes Programm | Altes Fenster schliessen, oder `LLAMA_PORT` in `.env` und `baseURL` in `vorlagen/opencode.json` ändern, dazu `8080` in den Prüfbefehlen dieser Anleitung ersetzen | beobachtet |
 | `Datei fehlt: ...` | Pfad in `.env` stimmt nicht, Download unvollständig | Namen mit `Get-ChildItem modelle` vergleichen | erwartbar |
-| `out of memory` beim Laden | Zu wenig freier VRAM | VRAM-Verbraucher schliessen, dann `LLAMA_CTX=16384` (dann auch `limit.context` bei beiden Modellen in [`vorlagen/opencode.json`](../vorlagen/opencode.json)), dann `LLAMA_N_CPU_MOE=26` und höher | erwartbar |
+| `out of memory` beim Laden | Zu wenig freier VRAM | VRAM-Verbraucher schliessen, dann `LLAMA_CTX=16384` (dann auch `limit.context` bei beiden Modellen in [`vorlagen/opencode.json`](../vorlagen/opencode.json)). Reicht das nicht, siehe [05](05-tuning.md#was-man-bei-anderer-hardware-zuerst-ändert) | erwartbar |
 | `--list-devices` zeigt kein `CUDA0` | Zweite ZIP fehlt oder Treiber zu alt | [03, Schritt 2](03-llama-cpp.md) | erwartbar |
 | "Skripts ist auf diesem System deaktiviert" | Windows-Ausführungsrichtlinie | Aufruf mit `powershell -ExecutionPolicy Bypass -File ...` wie in der Anleitung | erwartbar |
 | Fehler über MTP oder `draft` beim Laden | Modell hat keine MTP-Köpfe | `LLAMA_MTP=0` | erwartbar |
+| `npm.cmd` oder `git` wird nicht erkannt | Nicht installiert, oder das Fenster war vorher schon offen | Installieren, dann ein neues PowerShell-Fenster öffnen | erwartbar |
 
 ## Falsche oder fehlende Antworten
 | Symptom | Ursache | Lösung | Herkunft |

@@ -45,7 +45,7 @@ Nach jeder Änderung den Server neu starten (Strg+C, dann Schritt 2). Relative P
 | `LLAMA_EXE` | `engine\b13403\llama-server.exe` | Welche Engine startet | Feste Version, leicht zurückzustellen |
 | `LLAMA_MODEL_FILE` | `qwen36`-Datei | Welches Modell geladen wird; bei mehrteiligen Modellen den ersten Teil angeben | Schnellstes Modell im Vergleich |
 | `LLAMA_ALIAS` | `local-agent` | Modellname in der API | opencode bleibt gleich, auch wenn das Modell wechselt |
-| `LLAMA_PORT` | `8080` | Port auf `127.0.0.1` | Üblicher Wert; bei Konflikt ändern, dann auch in [`vorlagen/opencode.json`](../vorlagen/opencode.json) |
+| `LLAMA_PORT` | `8080` | Port auf `127.0.0.1` | Üblicher Wert; bei Konflikt ändern, dann auch `baseURL` in [`vorlagen/opencode.json`](../vorlagen/opencode.json) und `8080` in den Prüfbefehlen dieser Anleitung |
 | `LLAMA_CTX` | `32768` | Kontext in Tokens | Reicht für Agenten; mehr kostet VRAM und damit Tempo. Wer ihn ändert, ändert dann auch `limit.context` bei beiden Modellen in [`vorlagen/opencode.json`](../vorlagen/opencode.json) |
 | `LLAMA_N_CPU_MOE` | `auto` | `auto`: llama.cpp verteilt selbst und lässt 1 GB VRAM frei. Zahl: so viele MoE-Schichten bleiben im RAM | Passt sich an, wenn andere Programme VRAM belegen |
 | `LLAMA_LOAD_MODE` | `none` | `none`: Modell ganz in den RAM lesen. `mmap`: Datei nur einblenden | Schneller und gleichmässiger. `mmap` nur, wenn das Modell nicht in RAM + VRAM passt |

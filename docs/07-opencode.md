@@ -4,7 +4,7 @@ Ziel: ein Agent im Terminal, der mit dem lokalen Modell Dateien liest, ändert u
 
 ## Schritt 1: opencode installieren
 - **Ziel:** feste Version, nur in diesem Ordner, nicht global.
-- **Befehl** (braucht [Node.js](https://nodejs.org); getestet mit v26.13.1):
+- **Befehl:** Zuerst [Node.js](https://nodejs.org) installieren (getestet mit v26.13.1). Dann ein **neues** PowerShell-Fenster im Ordner `local-llm-setup` öffnen; das Server-Fenster bleibt offen. Alle Befehle dieser Seite laufen in diesem neuen Fenster.
 ```powershell
 npm.cmd install --prefix runtime opencode-ai@1.19.6
 .\runtime\node_modules\opencode-ai\bin\opencode.exe --version

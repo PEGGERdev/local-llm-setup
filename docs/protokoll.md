@@ -31,9 +31,17 @@ Laufendes Protokoll: was wann warum passiert ist. Neueste Einträge unten. Entsc
 - Harness gebaut (Wächter-Hook, Router mit Ollama und Rückfall, Verträge, Eval-Auswertung), 30 Tests grün. Karten o01-o05 ergänzt.
 - Noch nicht gemessen, ob der Harness besser ist. Siehe Offen.
 
+## 2026-12-18: Anleitung für das lokale LLM-Setup
+- Elf Seiten (01 bis 11), `AGENTS.md`, Vorlagen und vier Skripte ergänzt. Zahlen stammen aus dem eigenen [Messprotokoll](06-messen.md#messprotokoll) vom Desktop (RTX 4070 12 GB, 32 GB RAM).
+- Skripte in einem leeren Ordner ausprobiert, gefundene Fehler behoben (z. B. nimmt `Expand-Archive` unter PowerShell 5.1 nur eine Datei pro Aufruf).
+- Beispiel-Agent in drei Fällen getestet. Der Koordinator legt Karten an, verteilt sie mit dem lokalen Modell aber nicht zuverlässig selbst; die Anleitung sagt das offen.
+- Blindtest: Ein frischer Agent ohne Vorwissen folgt nur der Anleitung und meldet jede Stelle, an der er raten müsste. Danach nachgebessert und wiederholt.
+
 ## Offen
 - [ ] Tokens pro Sekunde des 9B-Modells auf dem Laptop messen und in ADR-0004 eintragen.
 - [ ] Trefferquote des Karten-Routings stichprobenartig prüfen (bekommt der Agent alle nötigen Regeln?).
 - [ ] Abschluss des Downloads: alle Prüfsummen OK? Ergebnis hier eintragen.
 - [ ] Eval-Set (20 Aufgaben) anlegen, Harness gegen "nur Karten" messen, als Fallstudie 03 festhalten.
+- [ ] Anleitung 01 bis 07 einmal komplett auf einem fremden PC durchführen, mit echten Downloads.
+- [ ] Messen, ob das Agenten-Team besser arbeitet als ein einzelner Agent.
 - [ ] Router mit lokalem Modell gegen Handauswahl der Karten messen.

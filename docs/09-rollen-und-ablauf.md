@@ -67,7 +67,7 @@ if (-not (Test-Path "$p\BOARD.md")) { Copy-Item vorlagen\BOARD.md "$p\BOARD.md" 
 powershell -ExecutionPolicy Bypass -File .\skripte\start-opencode.ps1 -Ordner $p
 ```
 - **Erwartet:** Die Oberfläche öffnet sich. Mit Tab erscheint `koordinator`.
-- **Prüfen:** Mit Tab `koordinator` wählen und einen kleinen Auftrag geben, z. B. "Ergänze im README einen Abschnitt Installation". Danach steht eine Karte in `BOARD.md`, und das README ist noch unverändert.
+- **Prüfen:** Mit Tab `koordinator` wählen und einen kleinen Auftrag geben, z. B. "Ergänze im README einen Abschnitt Installation". Danach steht eine Karte in `BOARD.md`. Ist das README noch unverändert: weiter mit Schritt 2. Ist es schon geändert, hat der Koordinator den Entwickler selbst gerufen: in Schritt 2 nur die Kritiker-Zeile nehmen.
 - **Zurück:** `/exit`, dann die sechs Dateien und `BOARD.md` löschen.
 
 ## Schritt 2: Pakete weitergeben

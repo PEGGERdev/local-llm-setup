@@ -6,7 +6,7 @@ Dieses Repo zeigt, **wie** ich mit grossen Sprachmodellen (LLMs) und KI-Agenten 
 
 Für Windows 10/11 mit NVIDIA-Karte. Ergebnis: ein Sprachmodell, das nur auf deinem PC läuft, mit API und Coding-Agent. Rund 10 Minuten Handarbeit, dazu die Download-Zeit (22,5 GB).
 
-Die Werte unten passen zu **12 GB VRAM + 32 GB RAM**. Weniger Speicher: erst mit [docs/02](docs/02-modell-waehlen.md) ein kleineres Modell wählen. Gebraucht werden ausserdem [Git](https://git-scm.com/download/win) und 30 GB freier Platz.
+Die Werte unten passen zu **12 GB VRAM + 32 GB RAM**. Weniger Speicher: erst mit [docs/02](docs/02-modell-waehlen.md) ein kleineres Modell wählen. Gebraucht werden ausserdem [Git](https://git-scm.com/download/win), 30 GB freier Platz und, erst für den Coding-Agenten, [Node.js](https://nodejs.org).
 
 **1. Repo holen und Hardware prüfen** (PowerShell; alle weiteren Befehle im Ordner `local-llm-setup`)
 ```powershell

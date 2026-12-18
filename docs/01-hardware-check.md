@@ -1,6 +1,19 @@
 # 01 Hardware prüfen
 
-Ziel: wissen, wie viel Grafikspeicher (VRAM) und Arbeitsspeicher (RAM) da ist. Davon hängt ab, welches Modell passt. Alle Befehle: PowerShell, im Ordner `local-llm-setup`. Sie lesen nur.
+Ziel: wissen, wie viel Grafikspeicher (VRAM) und Arbeitsspeicher (RAM) da ist. Davon hängt ab, welches Modell passt. Alle Befehle: PowerShell, im Ordner `local-llm-setup`.
+
+## Schritt 0: Repo holen
+Schon im Quickstart erledigt? Dann weiter mit Schritt 1.
+- **Ziel:** der Ordner `local-llm-setup` auf deinem PC. Nimm ein Laufwerk mit mindestens 30 GB frei.
+- **Befehl** ([Git](https://git-scm.com/download/win) muss installiert sein, danach ein neues PowerShell-Fenster öffnen):
+```powershell
+cd <LAUFWERK-ODER-ORDNER, z. B. D:\>
+git clone https://github.com/PEGGERdev/local-llm-setup.git
+cd local-llm-setup
+```
+- **Erwartet:** `Cloning into 'local-llm-setup'...`, dann steht `local-llm-setup` in der Eingabezeile.
+- **Prüfen:** `Test-Path skripte\hardware-check.ps1` ergibt `True`.
+- **Zurück:** Ordner `local-llm-setup` löschen.
 
 ## Schritt 1: CPU, RAM, GPU auslesen
 - **Ziel:** die drei Werte für die Modellwahl.
@@ -15,7 +28,7 @@ RAM: 32 GB
 GPU: NVIDIA GeForce RTX 4070
 NVIDIA GeForce RTX 4070, 12282 MiB
 ```
-- **Prüfen:** Die letzte Zeile nennt die NVIDIA-Karte mit MiB. `12282 MiB` sind 12 GB VRAM. Weitere `GPU:`-Zeilen (virtuelle Monitore, eingebaute Grafik) ignorieren.
+- **Prüfen:** Die letzte Zeile nennt die NVIDIA-Karte mit MiB. `12282 MiB` sind 12 GB VRAM. Zeigt `RAM:` 15 oder 31 GB, sind 16 oder 32 GB eingebaut; ein Teil ist für die eingebaute Grafik reserviert. Weitere `GPU:`-Zeilen (virtuelle Monitore, eingebaute Grafik) ignorieren.
 - **Zurück:** nichts nötig.
 
 Fehlt die letzte Zeile, ist kein NVIDIA-Treiber installiert oder keine NVIDIA-Karte vorhanden. Treiber: [nvidia.com/drivers](https://www.nvidia.com/drivers). AMD- und Intel-Karten brauchen einen anderen llama.cpp-Build; diese Anleitung deckt sie nicht ab.
@@ -35,7 +48,7 @@ Get-PSDrive -PSProvider FileSystem | Select-Object Name, @{n='Frei_GB';e={[math]
 |---|---|---|
 | `CUDA Version` / `CUDA UMD Version` | 12.4 oder höher | Treiber aktualisieren (Testgerät: Treiber 616.92, CUDA 13.4) |
 | `Memory-Usage` vor dem Start | möglichst klein | Spiele, Roblox Studio, andere LLM-Programme schliessen |
-| freier Platz auf dem Laufwerk des Repos | 30 GB | Repo auf ein anderes Laufwerk klonen |
+| freier Platz auf dem Laufwerk des Repos | 30 GB | Schritt 0 auf einem anderen Laufwerk wiederholen |
 
 - **Zurück:** nichts nötig.
 
