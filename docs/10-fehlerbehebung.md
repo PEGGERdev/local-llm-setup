@@ -36,7 +36,7 @@ Sie zeigen: Läuft der Server? Wer belegt den VRAM? Ist noch RAM frei?
 ## Falsche oder fehlende Antworten
 | Symptom | Ursache | Lösung | Herkunft |
 |---|---|---|---|
-| `401` | Schlüssel fehlt oder alt | Über die Skripte arbeiten; nach einer neuen `.env` den Server neu starten | beobachtet |
+| `401` | Schlüssel fehlt oder alt, oder auf dem Port läuft ein fremder Server | Über die Skripte arbeiten; nach einer neuen `.env` den Server neu starten; bei fremdem Server `LLAMA_PORT` ändern ([04](04-server-starten.md)) | beobachtet |
 | `request (92251 tokens) exceeds the available context size (32768 tokens)` | Zu viel auf einmal gelesen | Neue Sitzung (`/new`), weniger Dateien nennen, Aufgabe teilen | beobachtet |
 | Agent wird nicht gefunden, `Unexpected server error` | opencode sucht im falschen Ordner. Aus Git Bash gestartet, erbt es die Variable `PWD` | `start-opencode.ps1 -Ordner ...` verwenden, es setzt `PWD` richtig | beobachtet |
 | opencode lehnt eine Aktion ohne Rückfrage ab | `-Frage` kann nicht zurückfragen, `ask` wird zu "nein" | Oberfläche ohne `-Frage` öffnen | beobachtet |

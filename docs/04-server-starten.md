@@ -25,7 +25,7 @@ LLAMA_MTP=0
 powershell -ExecutionPolicy Bypass -File .\skripte\start-llama.ps1
 ```
 - **Erwartet:** zuerst die vollständige Argumentliste, dann viele Ladezeilen, am Ende `listening on http://127.0.0.1:8080`.
-  Meldung `Port 8080 ist belegt`: Der Server läuft schon (etwa aus dem Quickstart), dann weiter mit "Prüfen".
+  Meldung `Port 8080 ist belegt`: Hast du den Server selbst schon gestartet (etwa im Quickstart), weiter mit "Prüfen". Sonst gehört der Port einem anderen Programm: `LLAMA_PORT` ändern wie in der Tabelle unten.
 - **Prüfen:** in einem zweiten PowerShell-Fenster (gleicher Ordner):
 ```powershell
 Invoke-RestMethod http://127.0.0.1:8080/health
