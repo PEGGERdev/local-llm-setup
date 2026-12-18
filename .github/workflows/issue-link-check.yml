@@ -1,0 +1,34 @@
+# aidocs harness (Karte a14): PR ohne offenes, verlinktes Issue wird rot.
+# Installieren: nach <projekt>/.github/workflows/issue-link-check.yml kopieren,
+# dann im Branch-Schutz von main den Check "issue-link" als Pflicht setzen.
+name: issue-link
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+jobs:
+  issue-link:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verlinktes Issue pruefen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          REPO: ${{ github.repository }}
+        run: |
+          refs=$(printf '%s\n' "$PR_BODY" | grep -Eio '(refs|closes|fixes|resolves) #[0-9]+' | grep -Eo '[0-9]+' | sort -u)
+          if [ -z "$refs" ]; then
+            echo "::error::PR nennt kein Issue. Schreibe 'Closes #N' oder 'Refs #N' in die Beschreibung."
+            exit 1
+          fi
+          for n in $refs; do
+            data=$(gh api "repos/$REPO/issues/$n" --jq '[.state, (has("pull_request"))] | @tsv') || { echo "::error::#$n nicht lesbar"; exit 1; }
+            state=$(printf '%s' "$data" | cut -f1); is_pr=$(printf '%s' "$data" | cut -f2)
+            if [ "$is_pr" = "true" ]; then echo "::error::#$n ist ein PR, kein Issue"; exit 1; fi
+            if [ "$state" = "open" ]; then echo "ok: #$n offen"; exit 0; fi
+          done
+          echo "::error::Kein verlinktes Issue ist offen."
+          exit 1
