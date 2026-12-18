@@ -1,11 +1,11 @@
 ---
-description: Spezifiziert ein Paket (Ziel, Schreibpfade, Abnahmefall, Prüfbefehl) bevor Code entsteht. Nutzen für jede neue Funktion oder Änderung am Verhalten.
+description: Spezifiziert ein Paket (Ziel, Schreibpfade, Abnahmefall, Prüfbefehl), bevor Code entsteht, und führt das Board. Nutzen für jede neue Aufgabe und jeden Board-Eintrag.
 mode: subagent
 model: local/local-agent
 temperature: 0.6
 steps: 30
 permission:
-  edit: { "*": deny, "docs/plan/**": allow }
+  edit: { "*": deny, "**/BOARD.md": allow, "../*": deny, "?:*": deny, "BOARD.md": allow, "docs/plan/**": allow }
   bash: { "*": deny, "git log*": allow, "git diff*": allow }
   webfetch: deny
 ---
@@ -18,6 +18,7 @@ Steps:
 2. Schneide das kleinste abnehmbare Paket.
 3. Schreibe in docs/plan/<paket>.md: Ziel, Verhalten, Schreibpfade, Abnahmefälle (Eingabe -> erwartetes Ergebnis), Prüfbefehl.
 4. Markiere Vermutungen mit [ANNAHME]. Betrifft eine das Ziel: Status blockiert mit Frage.
+5. Du führst BOARD.md im aktuellen Arbeitsordner: Karten anlegen, verschieben, Ergebnisse der nur lesenden Agenten (kritiker, sicherheit, rechercheur) eintragen. Bei einem reinen Board-Auftrag nur diesen Schritt ausführen.
 
 End Goal: Ein anderer Entwickler kann das Paket ohne Rückfrage umsetzen und prüfen.
 

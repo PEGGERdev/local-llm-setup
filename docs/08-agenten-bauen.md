@@ -101,6 +101,8 @@ permission:
   edit: { "*": allow, "*.env": deny, "**/.env": deny, "**/.env.*": deny, ".git/**": deny, "**/.git/**": deny, ".opencode/**": ask, "**/.opencode/**": ask }
 ```
 - `.git` ist gesperrt, weil Git-Hooks Programme starten. `.opencode` fragt nach, weil ein Agent sonst seine eigenen Rechte ändern könnte.
+- Wer nichts schreiben soll, braucht mehr als `edit: deny`: Auch die Shell kann schreiben (`cat > datei`, `git diff --output=datei`), und ein gerufener Agent hat eigene Rechte. Deshalb `bash` auf `deny` mit wenigen festen Befehlen ohne `*`, und in `task` nur passende Agenten erlauben. Beispiel: [`koordinator`](../vorlagen/agents/koordinator.md).
+- Regeln gelten von links nach rechts, die letzte passende gewinnt. `"*": deny` gehört an den Anfang.
 - Programme starten (`python`, `node`, Tests) bleibt auf `ask`. Nur reine Lesebefehle auf `allow`.
 - `webfetch` nur, wenn nötig: Fremder Text kann Anweisungen enthalten ([11](11-sicherheit.md)).
 

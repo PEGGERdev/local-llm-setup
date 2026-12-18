@@ -37,6 +37,10 @@ Laufendes Protokoll: was wann warum passiert ist. Neueste Einträge unten. Entsc
 - Beispiel-Agent in drei Fällen getestet. Der Koordinator legt Karten an, verteilt sie mit dem lokalen Modell aber nicht zuverlässig selbst; die Anleitung sagt das offen.
 - Blindtest: Ein frischer Agent ohne Vorwissen folgt nur der Anleitung und meldet jede Stelle, an der er raten müsste. Danach nachgebessert und wiederholt.
 
+## 2026-12-18: Koordinator nur noch lesend
+- Der Koordinator schreibt nichts mehr, auch nicht ins Board. Der Planer führt das Board, jeder umsetzende Agent pflegt nur den Status seiner Karte.
+- Anlass: Im Test wollte er eine gesperrte Datei per Shell schreiben. Grenzen stehen deshalb in den Rechten, nicht nur im Auftrag ([ADR-0010](entscheidungen/0010-grenzen-im-code-nicht-im-prompt.md)).
+
 ## Offen
 - [ ] Tokens pro Sekunde des 9B-Modells auf dem Laptop messen und in ADR-0004 eintragen.
 - [ ] Trefferquote des Karten-Routings stichprobenartig prüfen (bekommt der Agent alle nötigen Regeln?).
