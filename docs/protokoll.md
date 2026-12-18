@@ -41,6 +41,10 @@ Laufendes Protokoll: was wann warum passiert ist. Neueste Einträge unten. Entsc
 - Der Koordinator schreibt nichts mehr, auch nicht ins Board. Der Planer führt das Board, jeder umsetzende Agent pflegt nur den Status seiner Karte.
 - Anlass: Im Test wollte er eine gesperrte Datei per Shell schreiben. Grenzen stehen deshalb in den Rechten, nicht nur im Auftrag ([ADR-0010](entscheidungen/0010-grenzen-im-code-nicht-im-prompt.md)).
 
+## 2026-12-18: Kritiker belegt Behauptungen
+- Anlass: Er gab ein README mit einer erfundenen Funktion frei. Jetzt braucht jede Behauptung eine Fundstelle (Ergebnis in [09](09-rollen-und-ablauf.md)).
+- Agenten für alle Projekte liegen global, weil opencode Ordner über einem Git-Repo nicht durchsucht.
+
 ## Offen
 - [ ] Tokens pro Sekunde des 9B-Modells auf dem Laptop messen und in ADR-0004 eintragen.
 - [ ] Trefferquote des Karten-Routings stichprobenartig prüfen (bekommt der Agent alle nötigen Regeln?).

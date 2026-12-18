@@ -39,6 +39,7 @@ Sie zeigen: Läuft der Server? Wer belegt den VRAM? Ist noch RAM frei?
 | `401` | Schlüssel fehlt oder alt, oder auf dem Port läuft ein fremder Server | Über die Skripte arbeiten; nach einer neuen `.env` den Server neu starten; bei fremdem Server `LLAMA_PORT` ändern ([04](04-server-starten.md)) | beobachtet |
 | `request (92251 tokens) exceeds the available context size (32768 tokens)` | Zu viel auf einmal gelesen | Neue Sitzung (`/new`), weniger Dateien nennen, Aufgabe teilen | beobachtet |
 | Agent wird nicht gefunden, `Unexpected server error` | opencode sucht im falschen Ordner. Aus Git Bash gestartet, erbt es die Variable `PWD` | `start-opencode.ps1 -Ordner ...` verwenden, es setzt `PWD` richtig | beobachtet |
+| Eigene Agenten fehlen in einem Projekt | Sie liegen in einem Ordner über dem Projekt, und das Projekt ist ein eigenes Git-Repo | Agenten global ablegen ([08](08-agenten-bauen.md#die-datei)) | beobachtet |
 | opencode lehnt eine Aktion ohne Rückfrage ab | `-Frage` kann nicht zurückfragen, `ask` wird zu "nein" | Oberfläche ohne `-Frage` öffnen | beobachtet |
 | Modell meldet Erfolg, Datei ist unverändert | Aktion war gesperrt, das Modell behauptet es trotzdem | Immer selbst mit `git diff` prüfen | beobachtet |
 | Antwort wiederholt sich endlos | `temperature` 0 im Denkmodus | 0.6 setzen ([05](05-tuning.md#sampling)) | erwartbar |

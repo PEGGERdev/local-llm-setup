@@ -68,6 +68,7 @@ Copy-Item vorlagen\agents\*.md "$p\.opencode\agents\"
 if (-not (Test-Path "$p\BOARD.md")) { Copy-Item vorlagen\BOARD.md "$p\BOARD.md" }
 powershell -ExecutionPolicy Bypass -File .\skripte\start-opencode.ps1 -Ordner $p
 ```
+  Das Team in **allen** Projekten nutzen: die sechs Dateien stattdessen nach `$env:USERPROFILE\.config\opencode\agents\` kopieren, `BOARD.md` weiterhin je Projekt.
 - **Erwartet:** Die Oberfläche öffnet sich. Mit Tab erscheint `koordinator`.
 - **Prüfen:** Mit Tab `koordinator` wählen und einen kleinen Auftrag geben, z. B. "Ergänze im README einen Abschnitt Installation". Danach steht eine Karte in `BOARD.md` (vom Planer), und das README ist ergänzt (vom Entwickler). Vor Befehlen fragt opencode nach; lies die Rückfrage und erlaube nur, was zur Karte passt.
 - **Zurück:** `/exit`, dann die sechs Dateien und `BOARD.md` löschen.
@@ -86,7 +87,7 @@ powershell -ExecutionPolicy Bypass -File .\skripte\start-opencode.ps1 -Ordner $p
 
 **Warum der Koordinator nichts schreiben darf:** In den ersten Tests (2026-12-18, `qwen36`) wollte er das README selbst ändern und nach der Ablehnung per Shell schreiben. Jetzt hat er `edit: deny`, und in der Shell gehen nur fünf feste Git-Lesebefehle. Auch die eingebauten Agenten `general` und `explore` sind für ihn gesperrt, weil sie Schreibrechte oder eine Shell haben.
 
-**Was danach im Test passierte:** Der Koordinator schrieb nichts. Der Planer legte die Karte an, der Entwickler ergänzte das README. Mit `-Frage` gestartet, endet der Ablauf aber oft beim Prüfbefehl, weil dort niemand Rückfragen beantworten kann: Das Team deshalb in der Oberfläche benutzen. **Ergebnis trotzdem selbst prüfen:** In einem Test beschrieb der Entwickler eine Funktion, die es im Code nicht gab, und der Kritiker gab das frei. Ob das Team bessere Ergebnisse liefert als ein einzelner Agent, ist nicht gemessen [ungeprüft].
+**Was danach im Test passierte:** Der Koordinator schrieb nichts. Der Planer legte die Karte an, der Entwickler ergänzte das README. Mit `-Frage` gestartet, endet der Ablauf aber oft beim Prüfbefehl, weil dort niemand Rückfragen beantworten kann: Das Team deshalb in der Oberfläche benutzen. **Ergebnis trotzdem selbst prüfen:** In einem Test beschrieb der Entwickler eine Funktion, die es im Code nicht gab, und der Kritiker gab das frei. Seither muss er jede Behauptung mit einer Fundstelle belegen. Mit diesem Fall neu geprüft (11 Läufe ohne Bediener): 5-mal abgelehnt, 6-mal ohne Urteil abgebrochen, weil er einen Testbefehl starten wollte, nie freigegeben. Kein Urteil heisst nicht freigegeben. Ob das Team bessere Ergebnisse liefert als ein einzelner Agent, ist nicht gemessen [ungeprüft].
 
 ## Prüfen
 Jedes erledigte Paket hat einen Nachweis (Befehl und Ausgabe), und der Nachweis stammt nicht nur vom Entwickler.

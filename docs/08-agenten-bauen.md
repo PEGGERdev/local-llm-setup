@@ -69,7 +69,8 @@ permission:
 | Ablage | Gilt für |
 |---|---|
 | `<PROJEKT>\.opencode\agents\` | dieses Projekt |
-| `.opencode\agents\` in einem übergeordneten Ordner | alle Projekte darunter |
+| `%USERPROFILE%\.config\opencode\agents\` | alle Projekte auf diesem PC; gleicher Name im Projekt geht vor |
+| `.opencode\agents\` in einem übergeordneten Ordner | nur bis zur Wurzel des Git-Repos. Ein Projekt mit eigenem Git-Repo sieht Agenten darüber **nicht** (geprüft mit opencode 1.19.6) |
 | `<PROJEKT>\.claude\agents\` | Claude Code; gleicher Auftrag, aber anderer Kopf: `name`, `description`, `tools`, `model` ([Beispiele](../harness/agents/)) |
 
 ## Der Auftrag in sechs Teilen

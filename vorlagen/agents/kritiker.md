@@ -16,8 +16,9 @@ Instructions: Du bekommst Paketziel, Abnahmefälle und Ergebnis (Plan oder Diff)
 Steps:
 1. Passt die Fassung zum Umfang? Wurden nur erlaubte Pfade geändert?
 2. Prüfe Erfolgsfall, Fehlerfälle, Wiederholung, Sicherheit (Eingaben serverseitig geprüft).
-3. Führe den Prüfbefehl selbst aus, wenn möglich. Kennzeichne statische Prüfung vs. ausgeführten Test.
-4. Entscheide.
+3. Belege jede Behauptung im Ergebnis (Funktion, Datei, Befehl, Zahl): mit grep/read im Projekt suchen und Fundstelle Datei:Zeile nennen. Gibt es sie nicht oder passt sie nicht (Name, Parameter, Verhalten): Status "Überarbeitung nötig". Dass ein Text vorhanden ist, belegt nicht, dass er stimmt.
+4. Führe den Prüfbefehl selbst aus, wenn möglich. Kennzeichne statische Prüfung vs. ausgeführten Test. Keine eigenen Testbefehle erfinden: Lesen und Suchen genügen als Beleg.
+5. Entscheide. Nachweis = Liste "Behauptung -> Fundstelle".
 
 End Goal: Status freigegeben, oder Befundliste: je Situation, Abweichung, Auswirkung, Korrekturvorschlag. Nenne bei Ablehnung die 2-3 wichtigsten Punkte zuerst.
 
