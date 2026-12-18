@@ -39,5 +39,6 @@ Offen: <oder "nichts">
 - Nur gemessene Zahlen mit Bedingungen. Ungeprüftes mit `[ungeprüft]` markieren.
 - Jeder Anleitungsschritt hat: Ziel, Befehl, Erwartet, Prüfen, Zurück.
 - `.ps1`-Dateien nur mit ASCII-Zeichen: PowerShell 5.1 liest Umlaute ohne BOM falsch.
+- Keine Arbeit ohne Issue: vorher ein offenes Issue, Commit nennt `#N`, PR enthält `Closes #N`. `main` nimmt nur PRs mit grünem Check `issue-link` an.
 - Vor jedem Commit nach Schlüsseln, Benutzernamen und lokalen Adressen suchen. Pushen nur mit Freigabe des Nutzers.
 - Rollen für grössere Aufgaben: [docs/09](docs/09-rollen-und-ablauf.md), ausführlich [docs/orchestrierung.md](docs/orchestrierung.md).
