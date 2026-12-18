@@ -6,7 +6,7 @@ Dieses Repo zeigt, **wie** ich mit grossen Sprachmodellen (LLMs) und KI-Agenten 
 
 Für Windows 10/11 mit NVIDIA-Karte. Ergebnis: ein Sprachmodell, das nur auf deinem PC läuft, mit API und Coding-Agent. Rund 10 Minuten Handarbeit, dazu die Download-Zeit (22,5 GB).
 
-Die Werte unten passen zu **12 GB VRAM + 32 GB RAM**. Weniger Speicher: erst [docs/02](docs/02-modell-waehlen.md) lesen und dort ein kleineres Modell nehmen. Gebraucht werden ausserdem [Git](https://git-scm.com/download/win) und 30 GB freier Platz.
+Die Werte unten passen zu **12 GB VRAM + 32 GB RAM**. Weniger Speicher: erst mit [docs/02](docs/02-modell-waehlen.md) ein kleineres Modell wählen. Gebraucht werden ausserdem [Git](https://git-scm.com/download/win) und 30 GB freier Platz.
 
 **1. Repo holen und Hardware prüfen** (PowerShell; alle weiteren Befehle im Ordner `local-llm-setup`)
 ```powershell
@@ -20,6 +20,9 @@ powershell -ExecutionPolicy Bypass -File .\skripte\hardware-check.ps1
 **3. Server starten** (Fenster offen lassen)
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\skripte\neue-env.ps1
+```
+Nur wenn du `qwen35-9b` geladen hast: jetzt zwei Zeilen in `.env` ändern, siehe [docs/04, Schritt 1](docs/04-server-starten.md). Dann:
+```powershell
 powershell -ExecutionPolicy Bypass -File .\skripte\start-llama.ps1
 ```
 Bereit, sobald im Fenster `listening on http://127.0.0.1:8080` steht.
@@ -29,7 +32,9 @@ Bereit, sobald im Fenster `listening on http://127.0.0.1:8080` steht.
 powershell -ExecutionPolicy Bypass -File .\skripte\messen.ps1 -Frage "Was ist 17*23? Nur die Zahl."
 powershell -ExecutionPolicy Bypass -File .\skripte\messen.ps1
 ```
-**Geschafft, wenn** die Antwort `391` lautet und der Median auf einer RTX 4070 12 GB mit DDR4-3600 bei etwa 70 tok/s liegt ([Messprotokoll](docs/06-messen.md#messprotokoll)). Deutlich weniger: [Fehlerbehebung](docs/10-fehlerbehebung.md). Danach den Coding-Agenten einrichten: [docs/07](docs/07-opencode.md).
+**Geschafft, wenn** die Antwort `391` lautet und drei Läufe ohne Fehler durchlaufen. Richtwert für eine RTX 4070 12 GB mit DDR4-3600: 70 bis 85 tok/s ([Messprotokoll](docs/06-messen.md#messprotokoll)). Andere Karten haben andere Werte. Unter 10 tok/s: [Fehlerbehebung](docs/10-fehlerbehebung.md).
+
+Weiter mit dem Coding-Agenten: [docs/07](docs/07-opencode.md). Die Seiten 01 bis 04 hast du damit erledigt, sie dienen zum Nachlesen.
 
 ## Anleitung: Inhaltsverzeichnis
 
@@ -78,7 +83,7 @@ harness/                   Lauffähiger Harness: Rollen, Wächter-Hook, Router, 
 
 ## Wo anfangen
 
-- **Wer ein lokales LLM betreiben will:** [Quickstart](#lokales-llm-in-4-schritten-starten) oben, dann [docs/01](docs/01-hardware-check.md) bis [docs/11](docs/11-sicherheit.md).
+- **Wer ein lokales LLM betreiben will:** [Quickstart](#lokales-llm-in-4-schritten-starten) oben, dann [docs/05](docs/05-tuning.md) bis [docs/11](docs/11-sicherheit.md). Wer lieber jeden Schritt erklärt bekommt, lässt den Quickstart weg und beginnt bei [docs/01](docs/01-hardware-check.md).
 - **Wer wissen will, wie ich arbeite:** [docs/arbeitsweise.md](docs/arbeitsweise.md), dann die [Entscheidungen](docs/entscheidungen/).
 - **Wer das selbst nachbauen will:** [anleitung/](anleitung/).
 - **Wer Agenten mit Rollen und harten Grenzen betreiben will:** [docs/orchestrierung.md](docs/orchestrierung.md), dann [harness/](harness/).

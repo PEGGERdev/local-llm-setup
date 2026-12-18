@@ -41,10 +41,12 @@ powershell -ExecutionPolicy Bypass -File .\skripte\messen.ps1
 ## Was man bei anderer Hardware zuerst ändert
 | Lage | Änderung |
 |---|---|
-| Start bricht mit `out of memory` ab | `LLAMA_CTX=16384`, oder `LLAMA_N_CPU_MOE` auf eine Zahl setzen und in 2er-Schritten erhöhen (Start: 26) |
+| Start bricht mit `out of memory` ab | `LLAMA_CTX=16384` (dann auch `limit.context` bei beiden Modellen in [`vorlagen/opencode.json`](../vorlagen/opencode.json)), oder `LLAMA_N_CPU_MOE` auf eine Zahl setzen und in 2er-Schritten erhöhen (Start: 26) |
 | Modell ist grösser als freier VRAM + freier RAM | `LLAMA_LOAD_MODE=mmap`, besser ein kleineres Modell |
 | Modell ohne MTP-Köpfe | `LLAMA_MTP=0` |
 | Modell passt ganz in den VRAM | `auto` lassen, es gibt nichts zu verteilen |
+
+[ungeprüft] Bei Dauerlast kann ein etwas niedrigeres Power-Limit der Karte Wärme sparen und kostet meist wenig Tempo.
 
 ## Sampling
 | Modus | `temperature` | `top_p` |

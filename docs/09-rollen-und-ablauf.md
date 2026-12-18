@@ -24,7 +24,7 @@ Ziel: mehrere Agenten so einsetzen, dass niemand seine eigene Arbeit abnimmt. Da
 | Aufgabe | Reihenfolge |
 |---|---|
 | Neue Funktion | planer → kritiker (Plan) → entwickler → kritiker (Änderung) → Blindtest |
-| Fehler beheben | rechercheur (nachstellen) → entwickler (Test erst rot, dann grün) → kritiker |
+| Fehler beheben | rechercheur (Stelle finden) → entwickler (nachstellen, Test erst rot, dann grün) → kritiker |
 | Umbau ohne neues Verhalten | planer → entwickler (kleine Schritte) → kritiker |
 | Frage | rechercheur |
 | Login, Daten, Zahlungen, LLM berührt | zusätzlich sicherheit vor der Freigabe |
@@ -78,8 +78,8 @@ powershell -ExecutionPolicy Bypass -File .\skripte\start-opencode.ps1 -Ordner $p
 @kritiker Prüfe das Ergebnis von Karte <ID> gegen ihre Abnahme. Nur Ziel und Ergebnis, nicht den Lösungsweg.
 ```
 - **Erwartet:** je eine Rückgabe im Format oben. Vor Befehlen fragt opencode nach.
-- **Prüfen:** `git diff` im Projekt zeigt nur die Pfade aus der Karte.
-- **Zurück:** `git restore <DATEI>` im Projekt.
+- **Prüfen:** `git diff` im Projekt zeigt nur die Pfade aus der Karte. Dann selbst committen; der Entwickler tut das nicht.
+- **Zurück:** `git restore <DATEI>` im Projekt (vor dem Commit).
 
 **Was im Test passierte (2026-12-18, `qwen36`):** Der Koordinator legte die Karte an, gab sie aber nicht von selbst weiter. Er versuchte zuerst, das README selbst zu ändern; die Rechte in seiner Datei verhinderten das. Deshalb gibst du die Pakete mit `@name` selbst weiter und verlässt dich nicht auf automatische Verteilung. Ob das Team bessere Ergebnisse liefert als ein einzelner Agent, ist nicht gemessen [ungeprüft].
 

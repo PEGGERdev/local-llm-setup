@@ -8,7 +8,7 @@ Ziel: `llama-server` läuft auf `http://127.0.0.1:8080`, nur für diesen PC und 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\skripte\neue-env.ps1
 ```
-- **Erwartet:** `.env angelegt (Schluessel erzeugt, wird nicht angezeigt).`
+- **Erwartet:** `.env angelegt (Schluessel erzeugt, wird nicht angezeigt).` Beim zweiten Mal: `.env existiert schon, nichts geaendert.` Auch das ist in Ordnung.
 - **Prüfen:** `Test-Path .env` ergibt `True`, `git status --short` zeigt `.env` **nicht**.
 - **Zurück:** `.env` löschen.
 
@@ -25,6 +25,7 @@ LLAMA_MTP=0
 powershell -ExecutionPolicy Bypass -File .\skripte\start-llama.ps1
 ```
 - **Erwartet:** zuerst die vollständige Argumentliste, dann viele Ladezeilen, am Ende `listening on http://127.0.0.1:8080`.
+  Meldung `Port 8080 ist belegt`: Der Server läuft schon (etwa aus dem Quickstart), dann weiter mit "Prüfen".
 - **Prüfen:** in einem zweiten PowerShell-Fenster (gleicher Ordner):
 ```powershell
 Invoke-RestMethod http://127.0.0.1:8080/health
@@ -45,7 +46,7 @@ Nach jeder Änderung den Server neu starten (Strg+C, dann Schritt 2). Relative P
 | `LLAMA_MODEL_FILE` | `qwen36`-Datei | Welches Modell geladen wird; bei mehrteiligen Modellen den ersten Teil angeben | Schnellstes Modell im Vergleich |
 | `LLAMA_ALIAS` | `local-agent` | Modellname in der API | opencode bleibt gleich, auch wenn das Modell wechselt |
 | `LLAMA_PORT` | `8080` | Port auf `127.0.0.1` | Üblicher Wert; bei Konflikt ändern, dann auch in [`vorlagen/opencode.json`](../vorlagen/opencode.json) |
-| `LLAMA_CTX` | `32768` | Kontext in Tokens | Reicht für Agenten; mehr kostet VRAM und damit Tempo |
+| `LLAMA_CTX` | `32768` | Kontext in Tokens | Reicht für Agenten; mehr kostet VRAM und damit Tempo. Wer ihn ändert, ändert dann auch `limit.context` bei beiden Modellen in [`vorlagen/opencode.json`](../vorlagen/opencode.json) |
 | `LLAMA_N_CPU_MOE` | `auto` | `auto`: llama.cpp verteilt selbst und lässt 1 GB VRAM frei. Zahl: so viele MoE-Schichten bleiben im RAM | Passt sich an, wenn andere Programme VRAM belegen |
 | `LLAMA_LOAD_MODE` | `none` | `none`: Modell ganz in den RAM lesen. `mmap`: Datei nur einblenden | Schneller und gleichmässiger. `mmap` nur, wenn das Modell nicht in RAM + VRAM passt |
 | `LLAMA_MTP` | `1` | Mehrere Tokens auf einmal vorhersagen | Nur für Modelle mit MTP-Köpfen, sonst `0` |

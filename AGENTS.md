@@ -13,7 +13,7 @@ Du sollst auf diesem PC ein lokales LLM einrichten, ändern oder messen, oder an
 | 6 | Messen | [docs/06](docs/06-messen.md) | Median von drei Läufen notiert |
 | 7 | opencode einrichten | [docs/07](docs/07-opencode.md) | Testfrage beantwortet |
 
-`start-llama.ps1` läuft, bis man es beendet. Starte es als Hintergrundprozess und warte auf `/health`, höchstens 10 Minuten. Merke dir die Prozess-ID und beende nur diesen Prozess.
+`start-llama.ps1` läuft, bis man es beendet. Starte es als Hintergrundprozess und warte auf `/health`, höchstens 10 Minuten. Danach die Prozess-ID des Servers merken und nur diesen Prozess beenden: `(Get-NetTCPConnection -State Listen -LocalPort 8080).OwningProcess`. Die ID des PowerShell-Fensters ist nicht die des Servers. War Port 8080 schon vorher belegt, gehört der Server nicht dir.
 
 Schlägt ein Schritt fehl: [docs/10](docs/10-fehlerbehebung.md). Hilft das nach zwei Versuchen nicht: stoppen und Befehl, Ausgabe und Vermutung melden.
 
