@@ -2,6 +2,53 @@
 
 Dieses Repo zeigt, **wie** ich mit grossen Sprachmodellen (LLMs) und KI-Agenten arbeite: planen, Kriterien festlegen, auswählen, entscheiden, prüfen und laufend dokumentieren. Es beruht auf zwei echten Arbeiten, nicht auf einem ausgedachten Beispiel. Abgelehnte Optionen und Grenzen stehen bewusst mit drin, denn daran sieht man am ehesten, ob jemand mit LLMs sorgfältig umgeht.
 
+## Lokales LLM in 4 Schritten starten
+
+Für Windows 10/11 mit NVIDIA-Karte. Ergebnis: ein Sprachmodell, das nur auf deinem PC läuft, mit API und Coding-Agent. Rund 10 Minuten Handarbeit, dazu die Download-Zeit (22,5 GB).
+
+Die Werte unten passen zu **12 GB VRAM + 32 GB RAM**. Weniger Speicher: erst [docs/02](docs/02-modell-waehlen.md) lesen und dort ein kleineres Modell nehmen. Gebraucht werden ausserdem [Git](https://git-scm.com/download/win) und 30 GB freier Platz.
+
+**1. Repo holen und Hardware prüfen** (PowerShell; alle weiteren Befehle im Ordner `local-llm-setup`)
+```powershell
+git clone https://github.com/PEGGERdev/local-llm-setup.git
+cd local-llm-setup
+powershell -ExecutionPolicy Bypass -File .\skripte\hardware-check.ps1
+```
+
+**2. Engine und Modell laden:** die Befehle in [docs/03, Schritt 1 bis 3](docs/03-llama-cpp.md) ausführen.
+
+**3. Server starten** (Fenster offen lassen)
+```powershell
+powershell -ExecutionPolicy Bypass -File .\skripte\neue-env.ps1
+powershell -ExecutionPolicy Bypass -File .\skripte\start-llama.ps1
+```
+Bereit, sobald im Fenster `listening on http://127.0.0.1:8080` steht.
+
+**4. Prüfen** (zweites PowerShell-Fenster, gleicher Ordner)
+```powershell
+powershell -ExecutionPolicy Bypass -File .\skripte\messen.ps1 -Frage "Was ist 17*23? Nur die Zahl."
+powershell -ExecutionPolicy Bypass -File .\skripte\messen.ps1
+```
+**Geschafft, wenn** die Antwort `391` lautet und der Median auf einer RTX 4070 12 GB mit DDR4-3600 bei etwa 70 tok/s liegt ([Messprotokoll](docs/06-messen.md#messprotokoll)). Deutlich weniger: [Fehlerbehebung](docs/10-fehlerbehebung.md). Danach den Coding-Agenten einrichten: [docs/07](docs/07-opencode.md).
+
+## Anleitung: Inhaltsverzeichnis
+
+| Seite | Frage, die sie beantwortet |
+|---|---|
+| [01 Hardware prüfen](docs/01-hardware-check.md) | Was kann mein PC? |
+| [02 Modell wählen](docs/02-modell-waehlen.md) | Welches Modell, welche Quantisierung? |
+| [03 llama.cpp und Modell laden](docs/03-llama-cpp.md) | Wie installiere ich die Engine in fester Version? |
+| [04 Server starten](docs/04-server-starten.md) | Was bedeutet jede Zeile in `.env`? |
+| [05 Tuning](docs/05-tuning.md) | Was macht es schneller, und wie viel? |
+| [06 Messen](docs/06-messen.md) | Wie messe ich ehrlich? Alle Messwerte. |
+| [07 opencode](docs/07-opencode.md) | Wie nutze ich das Modell als Coding-Agent? |
+| [08 Agenten bauen](docs/08-agenten-bauen.md) | Wie schreibe ich eine gute Agent-Datei? |
+| [09 Rollen und Ablauf](docs/09-rollen-und-ablauf.md) | Wer macht was, wie wird übergeben? |
+| [10 Fehlerbehebung](docs/10-fehlerbehebung.md) | Symptom, Ursache, Lösung |
+| [11 Sicherheit](docs/11-sicherheit.md) | Was darf nie ins Netz? |
+
+KI-Agenten, die das Setup selbst ausführen sollen, lesen [AGENTS.md](AGENTS.md).
+
 ## Worum es geht
 
 | Fallstudie | Problem | Ergebnis |
@@ -14,7 +61,9 @@ Dieses Repo zeigt, **wie** ich mit grossen Sprachmodellen (LLMs) und KI-Agenten 
 
 ```
 README.md                  Dieses Dokument
+AGENTS.md                  Kurzfassung für KI-Agenten
 docs/
+  01- bis 11-*.md          Anleitung: lokales LLM von der Hardware bis zum Agenten
   arbeitsweise.md          Der Ablauf, nach dem ich mit LLMs arbeite
   orchestrierung.md        Rollen, Ablauf, Grenzen, Prüfung (Harness-Design)
   protokoll.md             Laufendes Arbeitsprotokoll (was wann warum)
@@ -23,11 +72,13 @@ docs/
 anleitung/                 Schritt-für-Schritt-Anleitungen für andere
 beispiele/kontext-karten/  Ein lauffähiger Auszug des Karten-Systems
 skripte/                   PowerShell-Skripte mit Erklärung
+vorlagen/                  .env.example, opencode.json, Agent-Vorlagen, Modelfile
 harness/                   Lauffähiger Harness: Rollen, Wächter-Hook, Router, Verträge, Eval
 ```
 
 ## Wo anfangen
 
+- **Wer ein lokales LLM betreiben will:** [Quickstart](#lokales-llm-in-4-schritten-starten) oben, dann [docs/01](docs/01-hardware-check.md) bis [docs/11](docs/11-sicherheit.md).
 - **Wer wissen will, wie ich arbeite:** [docs/arbeitsweise.md](docs/arbeitsweise.md), dann die [Entscheidungen](docs/entscheidungen/).
 - **Wer das selbst nachbauen will:** [anleitung/](anleitung/).
 - **Wer Agenten mit Rollen und harten Grenzen betreiben will:** [docs/orchestrierung.md](docs/orchestrierung.md), dann [harness/](harness/).

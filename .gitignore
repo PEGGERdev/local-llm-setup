@@ -1,2 +1,10 @@
 __pycache__/
 .harness/
+
+# Lokales Setup (docs/01 bis 07): nie committen
+.env
+/engine/
+/modelle/
+/runtime/
+/logs/
+/downloads/
